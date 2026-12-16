@@ -245,11 +245,16 @@
   margin: 0;
  }
  
- .todo-created-at {
-  font-size: 0.85rem;
-  color: var(--c-text-muted);
-  margin-top: 0.5rem;
- }
+ .todo-dates {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.todo-date {
+  font-size: 14px;
+  color: #94a3b8;
+}
  
  .todo-edit-form-wrapper {
   display: flex;

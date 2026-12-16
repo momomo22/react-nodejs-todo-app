@@ -13,6 +13,7 @@ interface Todo {
   title: string;
   completed: boolean;
   createdAt: Date;
+  updatedAt: Date;
 }
 
 function App() {
@@ -125,12 +126,16 @@ function App() {
                     // 編集ボタンが押されていないときは、通常どおり表示する
                     <>
                       <div className="todo-text">
-                      <strong className="todo-title">{todo.title}</strong>
-                      （作成日時: {new Date(todo.createdAt).toLocaleString('ja-JP')}）
-                      <span className="todo-created-at">
-                            作成日時: {new Date(todo.createdAt).toLocaleString('ja-JP')}
-                          </span>
-                        </div>
+  <strong className="todo-title">{todo.title}</strong>
+  <div className="todo-dates">
+    <span className="todo-date">
+      作成日時: {new Date(todo.createdAt).toLocaleString('ja-JP')}
+    </span>
+    <span className="todo-date">
+      更新日時: {new Date(todo.updatedAt).toLocaleString('ja-JP')}
+    </span>
+  </div>
+</div>
                         <div className="todo-btns">
                       <button
                         onClick={async () => {
@@ -165,8 +170,7 @@ function App() {
                           }
                         }}
                       >
-                        削除
-                       <Trash2 size={16} color="ef4444" />
+                       <Trash2 size={16} color="#ef4444" />
                       </button>
                       </div>
                     </>
